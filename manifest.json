@@ -1,0 +1,32 @@
+{
+"update_url": "https://clients2.google.com/service/update2/crx",
+
+    "manifest_version": 3,
+    "name": "Lovable.dev Project Downloader – Export as ZIP (One Click)",
+    "version": "2.1",
+    "description": "Export Lovable.dev projects to ZIP — no GitHub or setup. Get full codebase instantly for backup, offline use, or sharing.",
+    "permissions": ["downloads", "cookies"],
+    "host_permissions": ["https://lovable.dev/*",  "https://lovable-api.com/*"], 
+    "action": {
+      "default_popup": "popup.html",
+      "default_icon": "icon.png"
+    },
+    "background": {
+      "service_worker": "background.js"
+    },
+    "web_accessible_resources": [
+      {
+        "resources": ["jszip.min.js"],
+        "matches": ["https://lovable.dev/*"]
+      }
+    ],
+    "content_scripts": [
+      {
+        "matches": ["https://lovable.dev/*"], 
+        "js": ["content.js"]
+      }
+    ],
+    "externally_connectable": {
+      "matches": ["https://lovable.dev/*"] 
+    }
+  }
